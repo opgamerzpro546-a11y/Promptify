@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Prompt Search</title>
+
+<style>
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f4f4;
+    margin:40px;
+}
+
+.search-container{
+    width:500px;
+    max-width:100%;
+    margin:auto;
+    position:relative;
+}
+
+.search-box{
+    width:100%;
+    padding:16px 20px 16px 50px;
+    border:2px solid #ddd;
+    border-radius:12px;
+    font-size:18px;
+    outline:none;
+    box-sizing:border-box;
+}
+
+.search-box:focus{
+    border-color:#4285f4;
+}
+
+.search-icon{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:20px;
+    color:#777;
+}
+
+.results{
+    width:500px;
+    max-width:100%;
+    margin:20px auto;
+}
+
+.item{
+    background:white;
+    padding:15px;
+    margin-bottom:10px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+</style>
+</head>
+
+<body>
+
+<div class="search-container">
+<span class="search-icon">🔍</span>
+<input
+type="text"
+class="search-box"
+placeholder="Search AI prompts..."
+onkeyup="searchPrompt()"
+id="search">
+</div>
+
+<div class="results" id="results"></div>
+
+<script>
+
+const prompts=[
+
+"Write a professional email.",
+"Generate YouTube video ideas.",
+"Create a viral Instagram caption.",
+"Write a motivational speech.",
+"Explain Quantum Physics simply.",
+"Create a study timetable.",
+"Generate startup business ideas.",
+"Write SEO blog titles.",
+"Create a healthy meal plan.",
+"Write a fantasy story.",
+"Generate coding interview questions.",
+"Create a workout routine.",
+"Write a product description.",
+"Generate logo ideas.",
+"Create a travel itinerary.",
+"Write an engaging LinkedIn post.",
+"Generate a marketing strategy.",
+"Write a horror story.",
+"Create a Minecraft build idea.",
+"Generate ChatGPT productivity tips."
+
+];
+
+function display(list){
+const results=document.getElementById("results");
+results.innerHTML="";
+
+list.forEach(prompt=>{
+const div=document.createElement("div");
+div.className="item";
+div.textContent=prompt;
+results.appendChild(div);
+});
+}
+
+function searchPrompt(){
+const input=document.getElementById("search").value.toLowerCase();
+
+const filtered=prompts.filter(p=>
+p.toLowerCase().includes(input)
+);
+
+display(filtered);
+}
+
+display(prompts);
+
+</script>
+
+</body>
+</html>
